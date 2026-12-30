@@ -13,9 +13,9 @@ def test_create_and_authenticate(session):
 
     # When authenticating
     # Then correct password succeeds, wrong password fails, unknown user fails
-    assert svc.authenticate("dad", "violet pantry koala") is not None
-    assert svc.authenticate("dad", "wrong") is None
-    assert svc.authenticate("ghost", "whatever") is None
+    assert svc.authenticate("dad", "violet pantry koala") is not None  # betterleaks:allow
+    assert svc.authenticate("dad", "wrong") is None  # betterleaks:allow
+    assert svc.authenticate("ghost", "whatever") is None  # betterleaks:allow
 
 
 def test_username_is_case_insensitive(session):
@@ -40,4 +40,4 @@ def test_inactive_user_cannot_authenticate(session):
 
     # When authenticating
     # Then authentication fails
-    assert svc.authenticate("mom", "violet pantry koala") is None
+    assert svc.authenticate("mom", "violet pantry koala") is None  # betterleaks:allow

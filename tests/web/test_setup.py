@@ -72,7 +72,7 @@ def test_setup_creates_admin_and_logs_in(anon_client):
     resp = _post_setup_account(
         anon_client,
         username="dad",
-        password="violet pantry koala",
+        password="violet pantry koala",  # betterleaks:allow
         confirm="violet pantry koala",
         follow_redirects=False,
     )
@@ -107,7 +107,7 @@ def test_setup_account_locked_after_admin_exists(app_client):
         "/setup/account",
         data={
             "username": "new_user",
-            "password": "violet pantry koala",
+            "password": "violet pantry koala",  # betterleaks:allow
             "confirm": "violet pantry koala",
         },
         follow_redirects=False,
@@ -152,7 +152,7 @@ def test_setup_account_validation_mismatched_passwords(anon_client):
     resp = _post_setup_account(
         anon_client,
         username="dad",
-        password="violet pantry koala",
+        password="violet pantry koala",  # betterleaks:allow
         confirm="wrong passphrase here",
     )
 
@@ -168,7 +168,7 @@ def test_setup_account_password_too_short(anon_client):
     resp = _post_setup_account(
         anon_client,
         username="dad",
-        password="short",
+        password="short",  # betterleaks:allow
         confirm="short",
     )
 
@@ -215,7 +215,7 @@ def test_setup_access_private_posture_persisted_after_account_creation(anon_clie
     account_resp = _post_setup_account(
         anon_client,
         username="dad",
-        password="violet pantry koala",
+        password="violet pantry koala",  # betterleaks:allow
         confirm="violet pantry koala",
         follow_redirects=False,
     )
@@ -256,7 +256,7 @@ def test_setup_access_open_posture_persisted_after_account_creation(anon_client)
     account_resp = _post_setup_account(
         anon_client,
         username="dad",
-        password="violet pantry koala",
+        password="violet pantry koala",  # betterleaks:allow
         confirm="violet pantry koala",
         follow_redirects=False,
     )

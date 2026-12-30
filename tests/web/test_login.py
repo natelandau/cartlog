@@ -45,11 +45,19 @@ def test_login_success_sets_cookie_and_redirects(anon_client):
     """Verify a valid login creates a session cookie and redirects with 303."""
     # Given a seeded user
     with anon_client.app.state.session_factory() as s:
-        seed_user(s, username="dad", role=Role.ADMIN, password="violet pantry koala")
+        seed_user(
+            s,
+            username="dad",
+            role=Role.ADMIN,
+            password="violet pantry koala",  # betterleaks:allow
+        )
 
     # When the user submits valid credentials
     resp = _login(
-        anon_client, username="dad", password="violet pantry koala", follow_redirects=False
+        anon_client,
+        username="dad",
+        password="violet pantry koala",  # betterleaks:allow
+        follow_redirects=False,
     )
 
     # Then a session cookie is set and the client is redirected
@@ -113,7 +121,12 @@ def test_login_browser_form_post_without_header(anon_client):
     """
     # Given a seeded admin user and a valid CSRF cookie obtained from GET /login
     with anon_client.app.state.session_factory() as s:
-        seed_user(s, username="browser_user", role=Role.ADMIN, password="violet pantry koala")
+        seed_user(
+            s,
+            username="browser_user",
+            role=Role.ADMIN,
+            password="violet pantry koala",  # betterleaks:allow
+        )
 
     # Obtain the CSRF cookie by visiting the login page first
     get_resp = anon_client.get("/login")
@@ -127,7 +140,7 @@ def test_login_browser_form_post_without_header(anon_client):
         "/login",
         data={
             "username": "browser_user",
-            "password": "violet pantry koala",
+            "password": "violet pantry koala",  # betterleaks:allow
             "csrf_token": csrf_cookie,
             "next": "/",
         },
@@ -146,12 +159,17 @@ def test_login_rejects_missing_csrf_token(anon_client):
     """Verify a POST with a missing CSRF token returns 403."""
     # Given a seeded user
     with anon_client.app.state.session_factory() as s:
-        seed_user(s, username="csrf_victim", role=Role.ADMIN, password="violet pantry koala")
+        seed_user(
+            s,
+            username="csrf_victim",
+            role=Role.ADMIN,
+            password="violet pantry koala",  # betterleaks:allow
+        )
 
     # When the user posts without any CSRF token (no cookie, no header, no form field)
     resp = anon_client.post(
         "/login",
-        data={"username": "csrf_victim", "password": "violet pantry koala"},
+        data={"username": "csrf_victim", "password": "violet pantry koala"},  # betterleaks:allow
         follow_redirects=False,
     )
 
@@ -163,7 +181,12 @@ def test_login_rejects_wrong_csrf_token(anon_client):
     """Verify a POST with a mismatched CSRF token returns 403."""
     # Given a seeded user and a valid CSRF cookie
     with anon_client.app.state.session_factory() as s:
-        seed_user(s, username="csrf_victim2", role=Role.ADMIN, password="violet pantry koala")
+        seed_user(
+            s,
+            username="csrf_victim2",
+            role=Role.ADMIN,
+            password="violet pantry koala",  # betterleaks:allow
+        )
 
     get_resp = anon_client.get("/login")
     assert get_resp.status_code == 200
@@ -175,7 +198,7 @@ def test_login_rejects_wrong_csrf_token(anon_client):
         "/login",
         data={
             "username": "csrf_victim2",
-            "password": "violet pantry koala",
+            "password": "violet pantry koala",  # betterleaks:allow
             "csrf_token": "this-is-not-the-right-token",
         },
         follow_redirects=False,

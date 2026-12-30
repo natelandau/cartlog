@@ -12,7 +12,11 @@ from tests.factories import seed_user
 def test_admin_creates_user(admin_client):
     """Verify an admin can create a new user via POST /admin/users."""
     # Given a valid user creation form payload
-    payload = {"username": "kid", "password": "violet pantry koala", "role": "viewer"}
+    payload = {
+        "username": "kid",
+        "password": "violet pantry koala",  # betterleaks:allow
+        "role": "viewer",
+    }
 
     # When posting to /admin/users
     resp = admin_client.post("/admin/users", data=payload)
@@ -184,7 +188,11 @@ def test_create_user_duplicate_username_rejected(admin_client):
     # When trying to create another user with the same username
     resp = admin_client.post(
         "/admin/users",
-        data={"username": "taken", "password": "violet pantry koala", "role": "viewer"},
+        data={
+            "username": "taken",
+            "password": "violet pantry koala",  # betterleaks:allow
+            "role": "viewer",
+        },
     )
 
     # Then the request fails with 422
@@ -196,7 +204,7 @@ def test_create_user_weak_password_rejected(admin_client):
     # When posting with a short password
     resp = admin_client.post(
         "/admin/users",
-        data={"username": "newguy", "password": "short", "role": "viewer"},
+        data={"username": "newguy", "password": "short", "role": "viewer"},  # betterleaks:allow
     )
 
     # Then the request is rejected

@@ -107,7 +107,8 @@ def test_change_password_updates_hash(admin_client: TestClient) -> None:
     # Then the response redirects (303) to the account page confirming success
     assert resp.status_code == 303
     with get_session_factory(admin_client)() as s:
-        assert UserService(s).authenticate("admin", "amber pillow river12") is not None
+        svc = UserService(s)
+        assert svc.authenticate("admin", "amber pillow river12") is not None  # betterleaks:allow
 
 
 def test_change_password_rejects_wrong_current(admin_client: TestClient) -> None:
@@ -127,7 +128,8 @@ def test_change_password_rejects_wrong_current(admin_client: TestClient) -> None
     assert resp.status_code in (200, 422)
     # And the original password still works
     with get_session_factory(admin_client)() as s:
-        assert UserService(s).authenticate("admin", "violet pantry koala") is not None
+        svc = UserService(s)
+        assert svc.authenticate("admin", "violet pantry koala") is not None  # betterleaks:allow
 
 
 # ---------------------------------------------------------------------------

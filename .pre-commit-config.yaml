@@ -4,11 +4,6 @@ default_install_hook_types: [pre-commit, pre-push, commit-msg]
 default_stages: [pre-commit, manual]
 fail_fast: true
 repos:
-  - repo: "https://github.com/commitizen-tools/commitizen"
-    rev: v4.16.4
-    hooks:
-      - id: commitizen
-
   - repo: "https://github.com/pre-commit/pygrep-hooks"
     rev: v1.10.0
     hooks:
@@ -90,16 +85,28 @@ repos:
       - id: check-github-workflows
         args: ["--verbose"]
 
-  - repo: "https://github.com/gitleaks/gitleaks"
-    rev: v8.30.1
+  - repo: "https://github.com/betterleaks/betterleaks"
+    rev: v2.0.3
     hooks:
-      - id: gitleaks
+      - id: betterleaks
 
   - repo: "https://github.com/crate-ci/committed"
-    rev: v1.1.11
+    rev: v1.1.12
     hooks:
       - id: committed
         stages: [commit-msg]
+      # Recheck every commit being pushed: --no-verify skips the check above, which also
+      # lets wip and fixup! commits through
+      - id: committed
+        name: committed (commits being pushed)
+        # The pushed ref can differ from the checked-out branch, and ^{commit} resolves an
+        # annotated tag, which committed cannot read. A shell expands the
+        # variable, because prek and pre-commit pass args literally.
+        entry: bash -c 'committed --no-wip --no-fixup "origin/HEAD..${PRE_COMMIT_TO_REF:-HEAD}^{commit}"'
+        args: []
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
 
   - repo: "https://github.com/tsvikas/sync-with-uv"
     rev: v0.6.0
@@ -133,17 +140,3 @@ repos:
           uv\.lock|
           pyproject\.toml
           )
-
-      # Workaround until commitizen fixes its commitizen-branch hook (see commitizen #1923).
-      # The upstream hook's args contain the literal "$PRE_COMMIT_FROM_REF..$PRE_COMMIT_TO_REF",
-      # but no client (pre-commit, prek) substitutes those placeholders, and `cz check` doesn't
-      # expand them either, so git receives them verbatim and fails with "ambiguous argument".
-      # Wrapping the call in `bash -c` forces the shell to expand the env vars prek/pre-commit
-      # do set. Remove this block once commitizen ships a fix upstream.
-      - id: commitizen-branch
-        name: commitizen check branch
-        entry: bash -c 'uv run --quiet cz check --rev-range "$PRE_COMMIT_FROM_REF..$PRE_COMMIT_TO_REF"' --
-        language: system
-        stages: [pre-push]
-        pass_filenames: false
-        always_run: true
